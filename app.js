@@ -1,6 +1,6 @@
-import {topics, defaultTopic, nouneArt} from "./model.js?v=3.0";
-import {conversations, getScenario, transcript, formatTranscript, scenarioCount} from "./conversations.js?v=3.0";
-import {Nounix, VERSION, commandList} from "./nounix.js?v=3.0";
+import {topics, defaultTopic, nouneArt} from "./model.js?v=3.1";
+import {conversations, getScenario, transcript, formatTranscript, scenarioCount, continuationCount, getDiscernmentTarget} from "./conversations.js?v=3.1";
+import {Nounix, VERSION, commandList} from "./nounix.js?v=3.1";
 const $=id=>document.getElementById(id);
 const screen=$("screen"), input=$("command"), form=$("command-form"), hint=$("command-hint");
 const themeNames=["green","amber","violet"], os=new Nounix();
@@ -42,7 +42,7 @@ function showMenu(){
    if(t.id==="69"){b.append(make("span","mark","RECOMMENDED · DEFAULT"));b.setAttribute("aria-label","69 Noune, recommended, default");}
    menu.append(b);
  });
- $("utility").append(button("[42] Surprise me","",()=>showTopic(randomTopic())),button("[99] Diagnostics","",showDiagnostics),button("[~] Nounix Terminal","",showShell),button("[?] Help","",showHelp));
+ $("utility").append(button("[42] Surprise me","",()=>showTopic(randomTopic())),button("[88] Discernment Protocol","discernment-button",showDiscernment),button("[99] Diagnostics","",showDiagnostics),button("[~] Nounix Terminal","",showShell),button("[?] Help","",showHelp));
  scrollScreen();
 }
 function startResult(id,title,{terminal=true}={}){
@@ -77,9 +77,9 @@ function drawNoune(sec){
  stage.append(art,make("div","noune-heading","NOUNE PROTOCOL ACTIVE"),make("div","noune-sub","The objectively recommended decision."));
  sec.append(stage);
 }
-function showTopic(id){
+function showTopic(id,{initialScenario=0,initialBranch=0}={}){
  const t=topics.find(item=>item.id===id);if(!t)return;
- selected=t;scenarioIndex=0;branchIndex=0;selections++;
+ selected=t;scenarioIndex=initialScenario;branchIndex=initialBranch;selections++;
  const sec=startResult("["+id+"] MODULE LOADED",t.name);
  sec.append(logs([["OK","Topic selected: "+t.name],["OK",(conversations[id]||[]).length+" conversation templates ready"],["OK",id==="69"?"Intellectual resources successfully redirected.":"Conversation module initialized."]]));
  if(id==="69")drawNoune(sec);
@@ -116,7 +116,7 @@ function showTopic(id){
    choices.append(make("div","starter-label","CHOOSE A CONTINUATION"));
    const choiceGrid=make("div","branch-buttons");
    s.branches.forEach(([label],i)=>{
-     const b=button(label,"chip",()=>{branchIndex=i;[...choiceGrid.children].forEach((el,j)=>el.setAttribute("aria-pressed",String(j===i)));renderTurns();note.textContent="";});
+     const b=button(label,"chip"+(label==="Raphanoune logic"?" discernment-choice":""),()=>{branchIndex=i;[...choiceGrid.children].forEach((el,j)=>el.setAttribute("aria-pressed",String(j===i)));renderTurns();note.textContent="";});
      b.setAttribute("aria-pressed",String(i===branchIndex));choiceGrid.append(b);
    });choices.append(choiceGrid);
    container.replaceChildren(heading,explanation,core,choices,dialogue);
@@ -132,7 +132,7 @@ function showTopic(id){
 }
 function showDiagnostics(){
  const sec=startResult("[99] SELF TEST","System diagnostics");
- sec.append(logs([["OK","All "+topics.length+" conversation modules registered"],["OK",scenarioCount+" templates · "+(scenarioCount*2)+" dialogue continuations"],["OK","Default topic: "+defaultTopic+" / Noune"],["OK","Nounix virtual filesystem available"],["OK","Nounbrew package index loaded"],["OK","Root simulation: "+(os.root?"active":"inactive")],["OK","Unicode rendering enabled"],["OK","Session time: "+Math.floor((performance.now()-started)/1000)+"s"],["OK","Topics selected this session: "+selections],["OK","No conversation uploads by this application"],["OK","Nounal protocols operational"]]));
+ sec.append(logs([["OK","All "+topics.length+" conversation modules registered"],["OK",scenarioCount+" templates · "+continuationCount+" dialogue continuations"],["OK","Default topic: "+defaultTopic+" / Noune"],["OK","Nounix virtual filesystem available"],["OK","Nounbrew package index loaded"],["OK","Root simulation: "+(os.root?"active":"inactive")],["OK","Unicode rendering enabled"],["OK","Session time: "+Math.floor((performance.now()-started)/1000)+"s"],["OK","Topics selected this session: "+selections],["OK","No conversation uploads by this application"],["OK","Nounal protocols operational"]]));
  sec.append(button("Run diagnostics again","primary",showDiagnostics));scrollScreen();
 }
 function showHelp(){
@@ -154,6 +154,10 @@ function changeTheme(){
  $("theme").textContent="THEME: "+themeNames[theme].toUpperCase();
 }
 function randomTopic(){return topics[Math.floor(Math.random()*topics.length)].id;}
+function showDiscernment(){
+ const target=getDiscernmentTarget();
+ if(target)showTopic(target.id,{initialScenario:target.scenarioIndex,initialBranch:target.branchIndex});
+}
 function renderFetch(data){
  const panel=make("div","fetch-panel");
  const art=make("pre","fetch-art","    ╭────────╮\n   ╱  NOUNIX  ╲\n  │      69    │\n  │   ╭───╮    │\n  │   ╰───╯    │\n   ╲          ╱\n    ╰────────╯");
@@ -210,6 +214,7 @@ function runCommand(raw){
  if(action==="topic"){showTopic(result.id);return;}
  if(action==="menu"){showMenu();return;}
  if(action==="random"){showTopic(randomTopic());return;}
+ if(action==="discernment"){showDiscernment();return;}
  if(action==="diagnostics"){showDiagnostics();return;}
  if(action==="about"){showAbout();return;}
  if(action==="theme"){changeTheme();input.value="";syncPrompt();return;}

@@ -1,10 +1,12 @@
-# RAPHANOUNE CLI v3.0 — Nounix Edition
+# RAPHANOUNE CLI v3.1 — Discernment Edition
 
 An unnecessarily engineered conversation selector and fictional terminal.
 
 **[Launch RAPHANOUNE CLI](https://royerlraph79.github.io/raphanoune-cli/)**
 
-- 11 topics, 43 written Québécois conversation templates, and 86 alternative continuations.
+- 12 topics, 47 written Québécois conversation templates, and 116 alternative continuations.
+- Cybersecurity: Accidental Arsenal, defensive security, threat modeling, and security tools & curiosity.
+- 22 Raphanoune logic continuations; use `discernment` or `88` to load one.
 - Per-message, opener, transcript and topic-selection copying.
 - Animated Unicode nounal protocol, recommended option **69**.
 - Nounix virtual filesystem, Nounbrew fictional package manager, simulated root shell, neofetch, release notes, and hidden commands.
@@ -23,6 +25,8 @@ cat 01.txt
 neofetch
 brew search
 brew install noune
+brew install discernment
+discernment
 brew list
 sudo -s
 whoami

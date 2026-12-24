@@ -122,3 +122,7 @@ footer .plain{font-size:.65rem}
 .fetch-specs .fetch-user+dd{display:none}
 .status-note textarea{background:var(--panel-2);border:1px solid var(--line);color:var(--text);font-family:inherit;padding:8px;border-radius:6px;margin-top:8px}
 @media(max-width:390px){.result-nav{gap:4px}.result-nav .secondary{padding:6px;font-size:.61rem}.result-head{font-size:.7rem}.turn-bubble{max-width:97%;padding:9px}.result .turn-bubble p{font-size:.84rem}.shell-output{padding:9px}.shell-text{font-size:.73rem}}
+
+/* v3.1 — Distinguish the optional absurd logic continuation without changing the theme. */
+.utility button.discernment-button,.branch-buttons .discernment-choice{color:var(--pink);border-color:var(--pink-line);}
+.branch-buttons .discernment-choice[aria-pressed="true"],.utility button.discernment-button:hover{background:var(--pink-dim);border-color:var(--pink);color:var(--pink);}

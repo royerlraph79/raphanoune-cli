@@ -1,10 +1,14 @@
-import { topics } from "./model.js?v=3.0";
-import { conversations, formatTranscript, scenarioCount } from "./conversations.js?v=3.0";
-export const VERSION="3.0";
+import { topics } from "./model.js?v=3.1";
+import { conversations, formatTranscript, scenarioCount, continuationCount } from "./conversations.js?v=3.1";
+export const VERSION="3.1";
 export const HOME="/home/raphanoune";
 export const CHANGELOG=[
- "RAPHANOUNE CLI v3.0 — Nounix Edition",
- "• "+scenarioCount+" conversation templates with two possible continuations each.",
+ "RAPHANOUNE CLI v3.1 — Discernment Edition",
+ "• Cybersecurity: Accidental Arsenal and three additional subtopics.",
+ "• "+scenarioCount+" conversation templates with "+continuationCount+" alternative continuations.",
+ "• 22 Raphanoune logic branches; enter discernment or 88 to activate one.",
+ "",
+ "v3.0 — Nounix Edition",
  "• Interactive conversations, replay, copying, and topic-specific modules.",
  "• Nounix virtual filesystem, Nounbrew, a simulated root shell and neofetch.",
  "• Diagnostics and secret commands expanded; 69 remains the default.",
@@ -12,12 +16,13 @@ export const CHANGELOG=[
  "v2.6 — Original interactive topic menu, suggested replies, themes, and animated Unicode noune."
 ];
 const packages={
- "nounix-core":{version:"3.0.0",description:"The fictional Nounix operating system.",core:true},
- "conversation-engine":{version:"3.0.0",description:"Prewritten interactive conversation templates.",core:true},
+ "nounix-core":{version:"3.1.0",description:"The fictional Nounix operating system.",core:true},
+ "conversation-engine":{version:"3.1.0",description:"Prewritten interactive conversation templates.",core:true},
  "noune":{version:"6.9.0",description:"The official nounal protocol."},
  "neofetch":{version:"6.9.1",description:"An entirely fictional system information utility."},
  "maturity-patch":{version:"2.0.0",description:"Removes the perceived incompatibility between jokes and emotional maturity."},
  "nounal-health":{version:"1.3.0",description:"The Ministry of Nounal Health's official package."},
+ "discernment":{version:"6.9.88",description:"Acquisition by enthusiasm; validation by evidence. Deliberately unnecessary package."},
  "overengineering":{version:"9.9.9",description:"Turns an Instagram reply into an infrastructure project."},
  "debugger":{version:"1.4.0",description:"Assists fictional bug investigation."},
  "caffeine":{version:"4.2.0",description:"An imaginary developer productivity dependency."},
@@ -28,7 +33,7 @@ const files={
  [HOME+"/README.txt"]:"Welcome to Nounix, the operating system nobody asked for.\nTry ls, cat README.txt, cd conversations, neofetch, brew search, or sudo -s.\nThis is a simulation running locally in your browser.",
  [HOME+"/manifesto.txt"]:"Being serious 24/7 is not a prerequisite for emotional maturity.\nThe ability to overengineer a joke is not a bug; it is a feature.\nRecommended conversational topic: 69.",
  [HOME+"/CHANGELOG.md"]:CHANGELOG.join("\n"),
- "/etc/nounix-release":"NAME=\"Nounix\"\nVERSION=\"3.0 (Nounal Edition)\"\nID=nounix\nPRETTY_NAME=\"Nounix 3.0 — entirely fictional\"",
+ "/etc/nounix-release":"NAME=\"Nounix\"\nVERSION=\"3.1 (Discernment Edition)\"\nID=nounix\nPRETTY_NAME=\"Nounix 3.1 — entirely fictional\"",
  "/etc/motd":"Welcome to the Ministry of Nounal Health.\nNo actual device configuration can be modified here.",
  "/var/log/boot.log":"[ OK ] Virtual filesystem mounted\n[ OK ] Conversation modules initialized\n[ OK ] Nounal protocols operational\n[ OK ] Completely unnecessary infrastructure online",
  "/var/log/incident.log":"[INFO] An Instagram message was received.\n[INFO] A terminal interface was requested.\n[INFO] Scope increased.\n[OK] Problem successfully overengineered.",
@@ -41,12 +46,12 @@ for(const t of topics){
  files[HOME+"/conversations/"+t.id+".txt"]=t.name+"\n"+(conversations[t.id]||[]).map(s=>"=== "+s.title+" ===\n"+formatTranscript(s)).join("\n\n");
 }
 const commandList=[
- ["menu","Return to the conversation menu"],["01–10, 69","Load a topic and its dialogue templates"],["topic <id>","Load a topic directly"],
+ ["menu","Return to the conversation menu"],["01–11, 69","Load a topic and its dialogue templates"],["topic <id>","Load a topic directly"],
  ["ls [path]","List virtual files and directories"],["cd [path]","Change directory"],["pwd","Print working directory"],["cat <file>","Print a virtual file"],
  ["tree [path]","Display a virtual directory tree"],["neofetch","Display the fictional OS and session"],["uname [-a]","Show kernel information"],["whoami","Display simulated user"],["id","Display simulated user ID"],
  ["brew search [name]","Find fictional packages"],["brew install <name>","Install a virtual package"],["brew list","List installed packages"],["brew info <name>","Show package information"],["brew uninstall <name>","Remove a fictional package"],["brew update / upgrade","Refresh or upgrade simulated packages"],
  ["sudo <command>","Simulate a privileged command"],["sudo -s","Enter simulated root mode"],["sudo -k / exit","Leave simulated root mode"],["update","Check the fictional Nounix version"],["changelog","Show release notes"],
- ["history","Show command history for this session"],["clear","Clear the shell display"],["echo <text>","Print text"],["man <command>","Show a short manual"],["fortune","Receive questionable nounal wisdom"],["reboot","Simulate restarting Nounix"],["help","Show this command index"],["42 / random","Random topic"],["99 / diagnostics","Run diagnostics"]
+ ["history","Show command history for this session"],["clear","Clear the shell display"],["echo <text>","Print text"],["man <command>","Show a short manual"],["fortune","Receive questionable nounal wisdom"],["reboot","Simulate restarting Nounix"],["help","Show this command index"],["42 / random","Random topic"],["88 / discernment","Activate an absurd Raphanoune logic branch"],["99 / diagnostics","Run diagnostics"]
 ];
 export {commandList};
 export function tokenize(raw){
@@ -114,15 +119,17 @@ export class Nounix {
    const [rawCmd,...args]=words,cmd=rawCmd.toLowerCase(),privileged=context.root||this.root;
    const user=privileged?"root":"raphanoune";
    const joined=args.join(" ");
+   if(words.join(" ").toLowerCase()==="raphanoune logic")return action("discernment");
    const pathname=p=>resolvePath(p,this.cwd);
    const topic=topics.find(t=>t.id===cmd.padStart(2,"0")||t.name.toLowerCase()===words.join(" ").toLowerCase());
    if(topic)return action("topic",{id:topic.id});
    switch(cmd){
     case "menu":case "back":case "00":case "0":case "quit":return action("menu");
     case "exit":if(this.root){this.root=false;return ok("[OK] Simulated root session closed.");}return action("menu");
-    case "topic":case "open":{const t=topics.find(x=>x.id===joined.padStart(2,"0")||x.name.toLowerCase()===joined.toLowerCase());return t?action("topic",{id:t.id}):err("topic: select 01–10 or 69");}
+    case "topic":case "open":{const t=topics.find(x=>x.id===joined.padStart(2,"0")||x.name.toLowerCase()===joined.toLowerCase());return t?action("topic",{id:t.id}):err("topic: select 01–11 or 69");}
     case "noune":return action("topic",{id:"69"});
     case "42":case "random":case "surprise":return action("random");
+    case "88":case "discernment":case "raphanoune":return action("discernment");
     case "99":case "diagnostics":case "status":return action("diagnostics");
     case "theme":return action("theme");
     case "about":case "version":return action("about");

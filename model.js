@@ -9,6 +9,7 @@ export const topics = [
  {id:"08", name:"Automotive Mechanics", tags:["ABS","Electrical circuits","Traction","Diagnostics"], starters:["Want to hear how two headlight failures can turn into an entire investigation?","What's the most annoying automotive mystery you've encountered?","Pick a subject: braking, traction or automotive electrical systems."]},
  {id:"09", name:"Music Production", tags:["Sound design","Supersaws","EQ & compression","Arrangement"], starters:["What's your ideal sound: a massive supersaw, distorted bass or a dramatic orchestra?","Want to talk about why some songs feel enormous?","Choose a genre and I'll probably make it unnecessarily chaotic."]},
  {id:"10", name:"Graphic Design", tags:["Typography","Composition","Visual assets","Fictional universes"], starters:["Want to design something that looks extremely serious but is objectively ridiculous?","Pick a color palette and an absurd fictional institution.","What would the official visual identity of the Ministry of Nounal Health look like?"]},
+ {id:"11", name:"Cybersecurity", tags:["Accidental Arsenal","Defensive security","Threat modeling","Security tools & curiosity"], starters:["Want to know how I accidentally accumulated an absurd number of security-related skills?","What does a security tool actually tell you?","Let's distinguish a tool's capabilities from the reason someone downloaded it."]},
  {id:"69", name:"Noune", tags:["Noune","Nounal affairs","Ministry of Nounal Health"], starters:["Noune.","This conversation has been successfully nounified.","The Ministry of Nounal Health has approved this selection."]}
 ];
 export const defaultTopic = "69";
@@ -20,6 +21,7 @@ export function interpret(raw, screen="menu") {
  if(s==="theme")return {kind:"theme"};
  if(s==="99"||s==="diagnostics"||s==="status")return {kind:"diagnostics"};
  if(s==="42"||s==="random"||s==="surprise")return {kind:"random"};
+ if(s==="88"||s==="discernment"||s==="raphanoune logic")return {kind:"discernment"};
  if(s==="noune"||s==="sudo noune") return {kind:"topic",id:defaultTopic};
  if(s==="about"||s==="version")return {kind:"about"};
  const normalized=/^\d{1,2}$/.test(s)?s.padStart(2,"0"):s;

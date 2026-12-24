@@ -421,6 +421,48 @@ export const conversations = {
    ["Go bigger","Pis le système d'exploitation?","Nounix, évidemment. Le terminal constitue la première infrastructure citoyenne officielle.","C'est rendu beaucoup trop loin.","Nous sommes encore en phase de préproduction 🥰"]
   ])
  ],
+ "11":[
+  scenario("Accidental Arsenal","The unintended security inventory",[
+   "J'ai appris que l'inventaire de mes agents contenait 623 skills accessibles, dont 275 classés en sécurité offensive.",
+   "275? Pourquoi t'as installé autant de skills offensifs?! 😭",
+   "J'avais vu « reverse-engineering », « ghidra », des mots qui me rappelaient le jailbreak iOS, pis une phrase d'activation que je trouvais cute.",
+   "Mais tu sais à quoi servent toutes les affaires que t'as installées?",
+   "Ben non 😂 C'était une classification indicative de mon ancienne archive, pas une liste de compétences que je possède ni d'outils dont je me sers."
+  ],[
+   ["What was the actual criterion?","C'était quoi la phrase d'activation que t'aimais autant?","Je me rappelle surtout du sentiment que ça me donnait: comme si l'AI était ma bitch 🥹","Donc t'as pas nécessairement lu la documentation au complet?","Je plaide coupable de sélection par enthousiasme lexical. 🥰"],
+   ["The real inventory","Pis les autres catégories?","94 en rétro-ingénierie/iOS/binaires, 57 en CTF, 44 en défense/forensique, 61 en développement, 23 en orchestration IA pis 69 dans autres.","ATTENDS MÊME LES AUTRES SONT 69?","Cette statistique à elle seule justifie la publication du rapport. 🥰"]
+  ]),
+  scenario("Defensive security","Knowledge before conclusions",[
+   "En sécurité informatique, avoir un outil installé ne te dit pas nécessairement à quoi il sert dans un contexte donné.",
+   "Faque faut comprendre ses capacités avant de conclure?",
+   "Oui. Un même outil d'analyse peut servir à diagnostiquer un problème, comprendre un logiciel ou vérifier sa sécurité.",
+   "Pis si tu veux comprendre un comportement étrange?",
+   "Je commence par les observations, les journaux et la documentation, dans un environnement que j'ai le droit d'analyser."
+  ],[
+   ["What is a useful result?","Un rapport automatique, c'est forcément vrai?","Non, il faut savoir ce qu'il a réellement observé et distinguer ses résultats de ses interprétations.","Faque tu peux pas juste répéter le verdict.","C'est applicable à une sacrée quantité de domaines."],
+   ["What does defense mean?","C'est quoi l'objectif de la défense dans ce contexte?","Comprendre les risques, limiter les accès inutiles, détecter les changements pertinents et garder des moyens de récupération.","Ahh, c'est pas toujours spectaculaire.","Effectivement. Une bonne protection peut même être plutôt plate à regarder."]
+  ]),
+  scenario("Threat modeling","The difference between possible and probable",[
+   "Un modèle de menace sert à structurer les risques qu'on veut examiner.",
+   "Genre toutes les affaires qui pourraient théoriquement arriver?",
+   "Il faut préciser les actifs à protéger, les hypothèses, les conditions et les conséquences. Une possibilité n'est pas automatiquement un scénario probable.",
+   "Pis ça permet de savoir sur quoi travailler?",
+   "Oui, en priorisant les risques pertinents plutôt qu'en associant automatiquement un mot à une catastrophe."
+  ],[
+   ["The evidence question","Comment tu distingues une inquiétude d'un fait établi?","Je vérifie quelles observations réellement disponibles soutiennent cette hypothèse, et je garde les inconnues comme telles.","C'est exactement la même distinction qu'en psychologie.","Les disciplines ont tendance à se rejoindre quand on réfléchit à leurs méthodes."],
+   ["Keep it practical","Faut protéger quoi en premier?","Ça dépend de ce qu'on veut préserver et des conséquences plausibles. On ne choisit pas des mesures au hasard.","Faque il faut connaître le contexte.","Exact. Les mots impressionnants ne remplacent pas l'analyse."]
+  ]),
+  scenario("Security tools & curiosity","Installed does not mean mastered",[
+   "Savais-tu qu'un outil qui porte un nom impressionnant peut m'intéresser avant même que je comprenne toutes ses possibilités?",
+   "Genre CTF REVERSE? 😂",
+   "EXACT. J'avais reconnu reverse-engineering. Je cherchais des affaires pertinentes pour mes projets et j'étais curieux de ce que le reste permettait de faire.",
+   "Pis tu fais quoi avec un skill dont tu connais même pas l'utilité?",
+   "Je peux lire ce qu'il décrit, comprendre ce qu'il prétend faire, et décider ensuite s'il est utile à mon travail ou simplement intéressant."
+  ],[
+   ["Why collect them?","Pourquoi garder un skill qui sert pas à ton workflow?","Parce qu'inutile pour mon workflow ne veut pas dire inutile pour MOI. Je peux avoir envie d'explorer un sujet sans devoir l'exploiter dans un projet.","Faque la curiosité a une valeur en elle-même.","Exactement."],
+   ["What's your selection process?","Tu as quand même une grille d'évaluation?","Oui: reconnaissance d'un mot, enthousiasme, curiosité, lecture subséquente.","Dans quel ordre?","Des fois l'ordre est assez discutable. 🥰"]
+  ])
+ ],
  "69":[
   scenario("Noune","The entire conversation",[
    "Noune.",
@@ -447,13 +489,74 @@ export const conversations = {
    "Votre collaboration pour quoi?",
    "L'évaluation de la satisfaction citoyenne envers le nouveau service de conversation.",
    "J'ai jamais demandé le service 😭",
-   "C'est noté. Veuillez sélectionner une option parmi les onze modules disponibles."
+   "C'est noté. Veuillez sélectionner une option parmi les douze modules disponibles."
   ],[
    ["Choose the default","Je choisis 69.","Votre demande a été approuvée par le ministère.","C'était toute cette infrastructure pour ça?","Nous sommes fiers de l'efficacité de nos services. 🥰"],
    ["File a complaint","J'aimerais déposer une plainte.","Absolument. Un formulaire de satisfaction nounale sera généré.","Et le délai de traitement?","Notre équipe prend votre demande extrêmement au pas sérieux."]
   ])
  ]
 };
+// A separate third option keeps the existing serious or playful endings intact.
+// These are fictional exchanges inspired by the contrast between rigorous analysis
+// and Raphanoune's absurd everyday selection criteria, not claims about real conduct.
+const discernmentBranches = {
+ "01":{
+  "Programming":["Tu choisis comment une nouvelle librairie?","Je compare son API, sa maintenance pis sa pertinence. Des fois mon premier filtre c'est juste que son nom me fait rire.","Pis après tu fais une analyse complète?","Oui. L'enthousiasme lexical déclenche l'audit; il ne constitue pas l'audit. 🥰"],
+  "Automation":["C'est quoi ton critère pour automatiser une tâche?","Une analyse rigoureuse du temps économisé. Ou je vois une occasion de faire dekoi de complètement disproportionné.","Comme ton terminal Instagram?","Un rendement émotionnel de 69 % sur un investissement technique déraisonnable."]
+ },
+ "02":{
+  "Mach-O":["Mettons que tu vois un nouveau skill qui parle de Mach-O?","Mach-O. ARM64. Ghidra. TROIS MOTS CONNUS. Mes émotions viennent d'approuver la phase exploratoire.","T'as même pas lu la description complète?","L'acquisition précède parfois l'évaluation approfondie de ma curiosité. 🥰"],
+  "Decompilation":["Tu choisis comment un nouveau décompilateur?","Je compare les résultats, la qualité du pseudocode pis les architectures. Mais s'il a un nom cute, il part avec un avantage émotionnel injustifié.","C'est un très mauvais benchmark.","J'ai spécifié ÉMOTIONNEL. Le benchmark technique vient après. 😇"]
+ },
+ "03":{
+  "Pharmacokinetics":["Les graphes avec des courbes, ça t'intéresse pour quelle raison?","Parce que je peux comprendre le profil d'exposition. Pis parce que j'aime irrationnellement les courbes qui ont ben des affaires à analyser.","Tu choisis pas tes traitements selon la beauté du graphe, j'espère?","Évidemment que non. Les données cliniques et mes affections graphiques résident dans deux départements distincts."],
+  "Receptors":["Comment tu choisis le prochain mécanisme que tu veux étudier?","Je vois 5-HT, Gi/o ou un nom de protéine que je reconnais pis mes émotions font immédiatement « HIHIHI ».","Pis tu te ramasses à lire un article de 30 pages?","Ben oui. Ce qui m'amène à l'article pis ce qui me permet d'en juger le contenu, c'est deux choses différentes."]
+ },
+ "04":{
+  "Neuroanatomy":["Pourquoi tu pars dans les noyaux gris centraux alors que je t'ai posé une petite question?","Parce que j'ai reconnu un terme pis mon cerveau a décidé d'ouvrir douze onglets neuroanatomiques.","C'était pas nécessaire, hein?","Non, mais ça m'intéressait profondément. Je refuse de m'excuser auprès de mes onglets. 🥹"],
+  "Homeostasis":["Comment tu choisis ce que tu vas approfondir?","Je pars d'une petite question sérieuse, puis j'aperçois une boucle de rétroaction pis je veux absolument comprendre toutes les connexions.","Faque la question initiale est rendue où?","En compagnie de 38 autres questions qui n'étaient pas prévues au protocole."]
+ },
+ "05":{
+  "Clinical reasoning":["Tu te sers-tu de ce discernement-là au travail aussi? 😂","Non, au travail mes observations pis la sécurité des patients se fondent sur une démarche clinique. Mes critères niaiseux concernent mes niaiseries personnelles.","Donc la sélection nounale est pas une échelle clinique?","Même si elle a un ministère, un terminal pis une documentation technique, non. 🥰"],
+  "Patient safety":["Comment tu décides de faire un gros rapport?","En soins, selon ce qui est pertinent à transmettre. Pour mes projets personnels, j'peux produire un rapport de 47 pages pour une affaire qui m'a légèrement contrarié.","T'as un mode économie d'énergie?","Il existe. Le comité nounal ne l'a malheureusement pas activé."]
+ },
+ "06":{
+  "Emotional intelligence":["Pis ta définition de la maturité inclut l'humour de noune?","Évidemment. J'peux communiquer une blessure et déployer un terminal inutile dans la même journée.","Tu trouves pas que c'est une réaction disproportionnée?","Techniquement disproportionnée. Émotionnellement, extrêmement satisfaisante. 🥰"],
+  "Cognition":["Quand tu sais pas à quoi sert quelque chose, pourquoi tu l'installes?","Je reconnais un mot. Ce mot m'intéresse. Mon cerveau extrapole une promesse de découverte.","Pis tu fais confiance à cette extrapolation?","Non, j'en fais une hypothèse. Mes critères d'acquisition sont décalissés; mes critères de validation me demandent des preuves."]
+ },
+ "07":{
+  "Privacy":["Pourquoi t'as voulu vérifier autant de détails sur ton appareil?","Parce que je trouve pertinent de comprendre ce qui se passe et d'où viennent les données. Pis parce que maintenant j'ai reconnu un autre terme intéressant.","Est-ce que tu vas arrêter un jour?","Quand les termes intéressants cesseront de figurer dans la documentation. Nous avons donc un horizon indéterminé."],
+  "Justice":["Faque pour toi l'impression d'avoir raison suffit pas?","Non. J'exige des observations, des motifs et une distinction claire entre hypothèse et conclusion.","Mais tes critères pour choisir un skill?","Y'avait un mot cute. Le processus d'approvisionnement ne doit pas être confondu avec le processus d'évaluation. 🥰"]
+ },
+ "08":{
+  "Electrical circuits":["Est-ce que t'as vraiment besoin d'un schéma pour deux phares?","Je veux savoir pourquoi les deux ont arrêté de fonctionner. Le schéma permet de vérifier les hypothèses.","Pis le critère pour te lancer dans cette enquête?","L'hypothèse qu'une affaire me gosse. Après ça, les vérifications sont beaucoup plus sérieuses."],
+  "Diagnostics":["Tu devrais peut-être juste changer les deux ampoules?","Si j'peux comprendre la panne en plus de la corriger, pourquoi pas?","Tu transformes tout en projet de recherche?","Non non. Des fois j'ouvre juste un onglet. Il se multiplie par la suite. 🥰"]
+ },
+ "09":{
+  "Sound design":["Comment tu sais si le son est bon?","J'écoute le spectre, la dynamique et l'espace. Pis s'il fait un gros VVVVV chaleureux, mes émotions commencent à crier.","VVVVV est un paramètre reconnu en traitement du signal?","Pas encore officiellement. Le comité nounal des sciences acoustiques examine la question."],
+  "Supersaws":["Comment tu choisis les termes dans une description musicale?","Je veux du son immense, euphorique, large, chaleureux. Ensuite, je rajoute un qualificatif parce que je veux davantage de VVVVV.","C'est rendu une quantité déraisonnable d'adjectifs.","L'intensité du VVVVV exige des ressources lexicales considérables."]
+ },
+ "10":{
+  "Typography":["Pis si la police te fait vraiment rire?","Je veux comprendre pourquoi elle fonctionne visuellement, mais sa capacité à donner une gravité administrative au mot noune est un argument considérable.","C'est un critère officiel de design?","La charte du Ministère de la Santé Nounale vient d'être amendée."],
+  "Fictional universes":["Comment tu choisis le prochain projet de ton univers?","Je vois un mot, j'ai une idée de joke, pis commence alors une phase d'expansion institutionnelle non sollicitée.","Comme un OS pour une réponse Instagram?","La même méthode a démontré un potentiel de croissance préoccupant. 🥰"]
+ },
+ "69":{
+  "Noune":["Mais t'avais onze autres sujets possibles?","Oui. J'ai procédé à une sélection exhaustive des domaines intellectuels qui m'intéressent.","Pis le critère final?","Noune. Je n'avais aucune obligation de choisir l'option raisonnable."],
+  "Nounal affairs":["C'est quoi les critères de sélection du comité?","On observe un terme pertinent, on le soumet au département émotionnel, puis on recommande son approfondissement.","Pis c'est quoi le département émotionnel?","Moi quand je vois le chiffre 69 dans un rapport qui a absolument rien à voir. 🥰"]
+ }
+};
+for(const [id,byTag] of Object.entries(discernmentBranches)){
+ for(const [tag,turns] of Object.entries(byTag)){
+  const s=conversations[id]?.find(item=>item.tag===tag);
+  if(!s)throw new Error("Missing discernment template: "+id+"/"+tag);
+  s.branches.push(["Raphanoune logic",...turns]);
+ }
+}
+export const discernmentTargets=Object.entries(conversations).flatMap(([id,set])=>set.flatMap((s,scenarioIndex)=>s.branches.flatMap(([label],branchIndex)=>label==="Raphanoune logic"?[{id,scenarioIndex,branchIndex}]:[])));
+export function getDiscernmentTarget(random=Math.random){
+ return discernmentTargets[Math.min(discernmentTargets.length-1,Math.max(0,Math.floor(random()*discernmentTargets.length)))] || null;
+}
+export const continuationCount=Object.values(conversations).flat().reduce((sum,s)=>sum+s.branches.length,0);
 export function getScenario(id,index=0){
  const set=conversations[id] || [];
  return set[((index%set.length)+set.length)%set.length] || null;
