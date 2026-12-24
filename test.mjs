@@ -1,0 +1,90 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {topics,defaultTopic,interpret,nouneArt} from './model.js';
+import {conversations,getScenario,transcript,formatTranscript,scenarioCount} from './conversations.js';
+import {Nounix,HOME,tokenize,resolvePath} from './nounix.js';
+
+test('legacy menu IDs, default and shortcuts are preserved',()=>{
+ assert.equal(topics.length,11);assert.equal(defaultTopic,'69');
+ assert.deepEqual(interpret(''),{kind:'topic',id:'69'});
+ assert.deepEqual(interpret('sudo noune'),{kind:'topic',id:'69'});
+ assert.ok(nouneArt.split('\n').length>10);
+});
+test('each subtopic has a unique complete scenario with two divergent continuations',()=>{
+ assert.equal(scenarioCount,43);
+ for(const t of topics){
+  const set=conversations[t.id];assert.equal(set.length,t.tags.length);assert.equal(new Set(set.map(s=>s.title)).size,set.length);
+  set.forEach((s,i)=>{
+   assert.equal(s.tag,t.tags[i]);assert.equal(getScenario(t.id,i),s);
+   assert.equal(s.turns.length,5);assert.equal(s.branches.length,2);
+   for(const b of s.branches){assert.equal(b.length,5);assert.ok(b.every(x=>typeof x==='string'&&x.trim().length>0));}
+   const a=transcript(s,0),b=transcript(s,1);
+   assert.equal(a.length,9);assert.deepEqual(a.slice(0,5),b.slice(0,5));assert.notDeepEqual(a.slice(5),b.slice(5));
+   a.forEach((m,j)=>assert.equal(m.speaker,j%2?'You':'Raph'));
+   assert.equal(formatTranscript(s,0).split('\n\n').length,9);
+  });
+ }
+});
+test('virtual paths normalize, never escape virtual root',()=>{
+ assert.equal(resolvePath('../../../../etc',HOME),'/etc');
+ assert.equal(resolvePath('~/conversations'),HOME+'/conversations');
+ assert.equal(resolvePath('/foo//../etc/./'),'/etc');
+ assert.deepEqual(tokenize('cat "hello world"'),['cat','hello world']);
+ assert.throws(()=>tokenize("cat 'oops"));
+});
+test('filesystem browsing and virtual evidence',()=>{
+ const os=new Nounix();
+ assert.equal(os.execute('pwd').lines[0],HOME);
+ assert.ok(os.execute('ls').lines.includes('conversations/'));
+ assert.equal(os.execute('cd conversations').code,0);
+ assert.equal(os.cwd,HOME+'/conversations');
+ assert.ok(os.execute('cat 01.txt').lines.some(x=>x.includes('A bug with a plot twist')));
+ assert.equal(os.execute('cd 01.txt').code,1);
+ assert.equal(os.execute('cd /').code,0);
+ assert.equal(os.execute('cd ..').lines[0],'/');
+ assert.ok(os.execute('cat /etc/nounix-release').lines.some(x=>x.includes('Nounix')));
+ assert.equal(os.execute('cat /etc/shadow').code,1);
+ assert.equal(os.execute('rm /etc/nounix-release').code,13);
+ assert.ok(os.execute('tree /home').lines.some(x=>x.includes('69.txt')));
+});
+test('package operations are stateful and deterministic',()=>{
+ const os=new Nounix();
+ assert.equal(os.installed.size,2);
+ assert.equal(os.execute('brew install noune').code,0);
+ assert.equal(os.installed.get('noune'),'6.9.0');
+ assert.equal(os.execute('brew install noune').code,0);
+ assert.equal(os.installed.size,3);
+ assert.ok(os.execute('brew list').lines.includes('noune 6.9.0'));
+ assert.equal(os.execute('brew install nonexistent').code,1);
+ assert.equal(os.execute('brew uninstall nounix-core').code,1);
+ assert.equal(os.execute('brew uninstall noune').code,0);
+ assert.equal(os.installed.size,2);
+ assert.equal(os.execute('brew info __proto__').code,1);
+ assert.equal(os.execute('brew install __proto__').code,1);
+ assert.equal(os.execute('brew upgrade').code,0);
+});
+test('temporary and persistent simulated root, aliases, history and reboot',()=>{
+ const os=new Nounix();
+ assert.equal(os.execute('whoami').lines[0],'raphanoune');
+ assert.equal(os.execute('sudo whoami').lines[0],'root');assert.equal(os.root,false);
+ assert.equal(os.execute('sudo -s').code,0);assert.equal(os.root,true);
+ assert.match(os.prompt,/#$/);assert.equal(os.execute('whoami').lines[0],'root');
+ assert.equal(os.execute('exit').code,0);assert.equal(os.root,false);
+ assert.equal(os.execute('exit').action,'menu');
+ assert.equal(os.execute('sudo noune').id,'69');
+ assert.equal(os.execute('topic 1').id,'01');
+ assert.equal(os.execute('pharmacology').id,'03');
+ assert.equal(os.execute('random').action,'random');
+ assert.equal(os.execute('neofetch').data.modules,'11 topics · 43 templates');
+ assert.equal(os.execute('wtf').code,127);
+ assert.ok(os.execute('history').lines.some(x=>x.includes('wtf')));
+ assert.equal(os.execute('brew install noune').code,0);
+ os.execute('cd /etc');os.execute('sudo -s');os.execute('reboot');
+ assert.equal(os.cwd,HOME);assert.equal(os.root,false);assert.equal(os.installed.has('noune'),true);
+ assert.ok(os.execute('clitoris').lines.some(x=>x.includes('CLItoris')));
+});
+test('input guards',()=>{
+ const os=new Nounix();assert.equal(os.execute("echo 'bad").code,2);assert.equal(os.execute('x'.repeat(4097)).code,2);
+ assert.equal(os.execute('sudo '.repeat(12)+'whoami').code,2);
+ assert.equal(os.execute('cd /notreal').code,1);
+});

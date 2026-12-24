@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080c10">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Select a conversation topic. Powered by the completely unnecessary Raphanoune CLI.">
-<title>RAPHANOUNE CLI v2.6</title>
+<meta name="description" content="A conversation template engine and fictional terminal. Powered by the completely unnecessary Raphanoune CLI.">
+<title>RAPHANOUNE CLI v3.0</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="shell">
   <header class="windowbar">
     <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-    <span>raphanoune@nounal ~ %</span>
+    <span id="window-prompt">raphanoune@nounix ~ %</span>
     <button class="plain" id="help" aria-label="Open command help">?</button>
   </header>
   <div class="terminal">
     <div class="topline"><span class="prompt">❯</span><span>raphanoune --interactive</span><span class="online"><i></i> ONLINE</span></div>
     <section class="screen" id="screen" aria-live="polite">
       <div class="intro">
-        <div class="eyebrow">CONVERSATION INTERFACE / v2.6</div>
+        <div class="eyebrow">NOUNIX EDITION / v3.0</div>
         <h1>RAPHANOUNE<span class="cursor" aria-hidden="true">▊</span></h1>
         <p>Select a conversation topic:</p>
       </div>
@@ -28,14 +28,14 @@
       <div class="utility" id="utility"></div>
     </section>
     <form id="command-form" class="command-form">
-      <label for="command">Your selection <span id="default-label">[default: 69]</span>:</label>
-      <div class="input-row"><span class="prompt" aria-hidden="true">❯</span><input id="command" type="text" inputmode="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="69" aria-label="Enter topic number or command"><button type="submit" id="run" class="run">ENTER <span aria-hidden="true">↵</span></button></div>
+      <label for="command"><span id="command-label">Your selection</span> <span id="default-label">[default: 69]</span>:</label>
+      <div class="input-row"><span class="prompt" id="shell-prompt" aria-hidden="true">❯</span><input id="command" type="text" inputmode="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="69" aria-label="Enter topic number or command"><button type="submit" id="run" class="run">ENTER <span aria-hidden="true">↵</span></button></div>
       <span class="command-hint" id="command-hint">Tap a topic or type its number.</span>
     </form>
   </div>
   <footer><span>LOCAL SESSION · NO DATA SENT</span><button id="theme" class="plain" aria-label="Change terminal theme">THEME: GREEN</button></footer>
 </main>
-<template id="menu-template"><div class="intro"><div class="eyebrow">CONVERSATION INTERFACE / v2.6</div><h1>RAPHANOUNE<span class="cursor" aria-hidden="true">▊</span></h1><p>Select a conversation topic:</p></div><div class="menu" id="topic-menu" aria-label="Conversation topics"></div><div class="utility" id="utility"></div></template>
+<template id="menu-template"><div class="intro"><div class="eyebrow">NOUNIX EDITION / v3.0</div><h1>RAPHANOUNE<span class="cursor" aria-hidden="true">▊</span></h1><p>Select a conversation topic:</p></div><div class="menu" id="topic-menu" aria-label="Conversation topics"></div><div class="utility" id="utility"></div></template>
 <script type="module" src="app.js"></script>
 </body>
 </html>
