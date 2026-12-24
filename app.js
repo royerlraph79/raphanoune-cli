@@ -1,6 +1,6 @@
-import {topics, defaultTopic, nouneArt} from "./model.js?v=3.1";
-import {conversations, getScenario, transcript, formatTranscript, scenarioCount, continuationCount, getDiscernmentTarget} from "./conversations.js?v=3.1";
-import {Nounix, VERSION, commandList} from "./nounix.js?v=3.1";
+import {topics, defaultTopic, nouneArt} from "./model.js?v=3.2";
+import {conversations, getScenario, transcript, formatTranscript, scenarioCount, continuationCount, getDiscernmentTarget} from "./conversations.js?v=3.2";
+import {Nounix, VERSION, commandList} from "./nounix.js?v=3.2";
 const $=id=>document.getElementById(id);
 const screen=$("screen"), input=$("command"), form=$("command-form"), hint=$("command-hint");
 const themeNames=["green","amber","violet"], os=new Nounix();
@@ -215,6 +215,7 @@ function runCommand(raw){
  if(action==="menu"){showMenu();return;}
  if(action==="random"){showTopic(randomTopic());return;}
  if(action==="discernment"){showDiscernment();return;}
+ if(action==="origin"){const index=conversations["06"].findIndex(s=>s.tag==="The Origin Story");if(index>=0)showTopic("06",{initialScenario:index});return;}
  if(action==="diagnostics"){showDiagnostics();return;}
  if(action==="about"){showAbout();return;}
  if(action==="theme"){changeTheme();input.value="";syncPrompt();return;}

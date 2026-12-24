@@ -251,6 +251,16 @@ export const conversations = {
   ],[
    ["A concrete example","Genre comment tu formulerais ça?","« Quand j'ai lu ça, je me suis senti rabaissé. Est-ce que c'était ce que tu voulais dire? »","Ça ouvre une discussion sans traiter l'autre de noms.","C'est l'idée."],
    ["When disagreement stays","Pis si vous restez pas d'accord?","On peut reconnaître le désaccord et décider quelles limites on veut garder.","Pas obligé de convaincre tout le monde.","Exact. Communiquer, c'est pas toujours obtenir un consensus."]
+  ]),
+  scenario("The Origin Story","The Instagram Incident",[
+   "Savais-tu que tout ce terminal existe à cause de l'audace d'une personne qui a remis ma maturité en question parce que je trouvais ça drôle de dire noune?",
+   "ATTENDS. Comment t'es passé d'un message Instagram à un terminal interactif? 😭",
+   "J'ai commencé par lui communiquer pourquoi sa remarque m'avait blessé. Ensuite, j'ai dressé la liste des sujets intellectuels dont j'pouvais lui parler, sans renoncer à mes niaiseries.",
+   "Faque après avoir envoyé ta dissertation, t'as arrêté là?",
+   "Non. J'y ai ajouté un sélecteur interactif, 48 scénarios de conversation, un interpréteur de commandes, un système d'exploitation fictif, un gestionnaire de paquets, des tests pis un déploiement GitHub Pages. 🥰"
+  ],[
+   ["Ask the important question","Mais C'ÉTAIT TOUTE POUR RÉPONDRE À UN CRISS DE MESSAGE INSTAGRAM?!","Oui. Je trouvais ça plus drôle que d'envoyer « ok ». 🥰","Pis après toute cette infrastructure, c'est quoi le sujet recommandé?","Noune. ÉVIDEMMENT."],
+   ["Question the maturity","Faque tu prétends qu'avoir fait un terminal prouve que t'es mature?","Non. C'est la manière dont j'ai communiqué ce qui m'avait blessé qui relevait de la maturité émotionnelle. Le terminal démontre simplement qu'on peut s'amuser sans renoncer à ses compétences.","T'as fait toute ça pour illustrer la nuance?","Est-ce que t'es assez mature pour faire un terminal calissement inutile, toi ma belle? 🥰"]
   ])
  ],
  "07":[
@@ -522,7 +532,8 @@ const discernmentBranches = {
  },
  "06":{
   "Emotional intelligence":["Pis ta définition de la maturité inclut l'humour de noune?","Évidemment. J'peux communiquer une blessure et déployer un terminal inutile dans la même journée.","Tu trouves pas que c'est une réaction disproportionnée?","Techniquement disproportionnée. Émotionnellement, extrêmement satisfaisante. 🥰"],
-  "Cognition":["Quand tu sais pas à quoi sert quelque chose, pourquoi tu l'installes?","Je reconnais un mot. Ce mot m'intéresse. Mon cerveau extrapole une promesse de découverte.","Pis tu fais confiance à cette extrapolation?","Non, j'en fais une hypothèse. Mes critères d'acquisition sont décalissés; mes critères de validation me demandent des preuves."]
+  "Cognition":["Quand tu sais pas à quoi sert quelque chose, pourquoi tu l'installes?","Je reconnais un mot. Ce mot m'intéresse. Mon cerveau extrapole une promesse de découverte.","Pis tu fais confiance à cette extrapolation?","Non, j'en fais une hypothèse. Mes critères d'acquisition sont décalissés; mes critères de validation me demandent des preuves."],
+  "The Origin Story":["C'était quoi le processus décisionnel derrière la création de ce site?","Entrée: remarque sur ma maturité. Analyse: émotions identifiées et communiquées. Solution secondaire: développer une infrastructure informatique nounale.","Pourquoi tes critères de sélection sont aussi disproportionnés?","Le Ministère de la Santé Nounale remercie la personne concernée pour sa contribution involontaire à la recherche et au développement. 🥰"]
  },
  "07":{
   "Privacy":["Pourquoi t'as voulu vérifier autant de détails sur ton appareil?","Parce que je trouve pertinent de comprendre ce qui se passe et d'où viennent les données. Pis parce que maintenant j'ai reconnu un autre terme intéressant.","Est-ce que tu vas arrêter un jour?","Quand les termes intéressants cesseront de figurer dans la documentation. Nous avons donc un horizon indéterminé."],

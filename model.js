@@ -4,7 +4,7 @@ export const topics = [
  {id:"03", name:"Pharmacology", tags:["Pharmacokinetics","Pharmacodynamics","Receptors","Bioequivalence"], starters:["Want to talk about the difference between what the body does to a drug and what a drug does to the body?","What makes two formulations of a medication interesting to compare?","Receptors, transporters or metabolism: choose your adventure."]},
  {id:"04", name:"Anatomy & Physiology", tags:["Neuroanatomy","Endocrinology","Homeostasis","Pain pathways"], starters:["Which organ system would you actually like to understand better?","Want to talk about how the nervous system processes information?","Choose a body system. I promise that the explanation may be unnecessarily elaborate."]},
  {id:"05", name:"Nursing & Healthcare", tags:["Clinical reasoning","Geriatrics","Pediatrics","Patient safety"], starters:["What's the difference between completing a task and genuinely caring for a patient?","Want to talk about why clinical judgment matters?","Which part of healthcare deserves more attention?"]},
- {id:"06", name:"Psychology", tags:["Emotional intelligence","Cognition","Attachment","Communication"], starters:["What makes somebody feel genuinely understood?","Want to discuss why emotional maturity and being serious all the time are not the same thing?","What's more important in a relationship: clarity, consistency or reciprocity?"]},
+ {id:"06", name:"Psychology", tags:["Emotional intelligence","Cognition","Attachment","Communication","The Origin Story"], starters:["What makes somebody feel genuinely understood?","Want to discuss why emotional maturity and being serious all the time are not the same thing?","What's more important in a relationship: clarity, consistency or reciprocity?"]},
  {id:"07", name:"Law & Ethics", tags:["Privacy","Consumer protection","Civil law","Justice"], starters:["What should a fair decision-making process look like?","Should a platform have to explain exactly why it made an adverse decision?","Where does a software company's responsibility end and a user's autonomy begin?"]},
  {id:"08", name:"Automotive Mechanics", tags:["ABS","Electrical circuits","Traction","Diagnostics"], starters:["Want to hear how two headlight failures can turn into an entire investigation?","What's the most annoying automotive mystery you've encountered?","Pick a subject: braking, traction or automotive electrical systems."]},
  {id:"09", name:"Music Production", tags:["Sound design","Supersaws","EQ & compression","Arrangement"], starters:["What's your ideal sound: a massive supersaw, distorted bass or a dramatic orchestra?","Want to talk about why some songs feel enormous?","Choose a genre and I'll probably make it unnecessarily chaotic."]},
@@ -22,6 +22,7 @@ export function interpret(raw, screen="menu") {
  if(s==="99"||s==="diagnostics"||s==="status")return {kind:"diagnostics"};
  if(s==="42"||s==="random"||s==="surprise")return {kind:"random"};
  if(s==="88"||s==="discernment"||s==="raphanoune logic")return {kind:"discernment"};
+ if(s==="origin"||s==="lore")return {kind:"origin"};
  if(s==="noune"||s==="sudo noune") return {kind:"topic",id:defaultTopic};
  if(s==="about"||s==="version")return {kind:"about"};
  const normalized=/^\d{1,2}$/.test(s)?s.padStart(2,"0"):s;

@@ -1,16 +1,18 @@
-# RAPHANOUNE CLI v3.1 — Discernment Edition
+# RAPHANOUNE CLI v3.2 — Discernment Edition
 
 An unnecessarily engineered conversation selector and fictional terminal.
 
 **[Launch RAPHANOUNE CLI](https://royerlraph79.github.io/raphanoune-cli/)**
 
-- 12 topics, 47 written Québécois conversation templates, and 116 alternative continuations.
+- 12 topics, 48 written Québécois conversation templates, and 119 alternative continuations.
 - Cybersecurity: Accidental Arsenal, defensive security, threat modeling, and security tools & curiosity.
-- 22 Raphanoune logic continuations; use `discernment` or `88` to load one.
+- 23 Raphanoune logic continuations; use `discernment` or `88` to load one.
 - Per-message, opener, transcript and topic-selection copying.
 - Animated Unicode nounal protocol, recommended option **69**.
 - Nounix virtual filesystem, Nounbrew fictional package manager, simulated root shell, neofetch, release notes, and hidden commands.
 - All application state stays in browser memory. No login, backend, analytics or conversation uploads.
+
+- The Origin Story, under Psychology (or type `origin`).
 
 ## Quick start
 

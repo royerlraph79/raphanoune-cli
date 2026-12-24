@@ -11,7 +11,7 @@ test('legacy menu IDs, default and shortcuts are preserved',()=>{
  assert.ok(nouneArt.split('\n').length>10);
 });
 test('each subtopic has a complete scenario with divergent continuations',()=>{
- assert.equal(scenarioCount,47);assert.equal(continuationCount,116);
+ assert.equal(scenarioCount,48);assert.equal(continuationCount,119);
  for(const t of topics){
   const set=conversations[t.id];assert.equal(set.length,t.tags.length);assert.equal(new Set(set.map(s=>s.title)).size,set.length);
   set.forEach((s,i)=>{
@@ -75,7 +75,7 @@ test('temporary and persistent simulated root, aliases, history and reboot',()=>
  assert.equal(os.execute('topic 1').id,'01');
  assert.equal(os.execute('pharmacology').id,'03');
  assert.equal(os.execute('random').action,'random');
- assert.equal(os.execute('neofetch').data.modules,'12 topics · 47 templates');
+ assert.equal(os.execute('neofetch').data.modules,'12 topics · 48 templates');
  assert.equal(os.execute('wtf').code,127);
  assert.ok(os.execute('history').lines.some(x=>x.includes('wtf')));
  assert.equal(os.execute('brew install noune').code,0);
@@ -94,7 +94,7 @@ test('cybersecurity module and cross-topic discernment protocol',()=>{
  assert.equal(getScenario('11').tag,'Accidental Arsenal');
  assert.match(formatTranscript(getScenario('11'),1),/275/);
  assert.match(formatTranscript(getScenario('11'),1),/69/);
- assert.equal(discernmentTargets.length,22);
+ assert.equal(discernmentTargets.length,23);
  assert.equal(new Set(discernmentTargets.map(t=>t.id)).size,11);
  for(const {id,scenarioIndex,branchIndex} of discernmentTargets){
   const s=getScenario(id,scenarioIndex);
@@ -110,4 +110,14 @@ test('cybersecurity module and cross-topic discernment protocol',()=>{
  assert.ok(os.installed.has('discernment'));
  assert.equal(getDiscernmentTarget(()=>0),discernmentTargets[0]);
  assert.equal(getDiscernmentTarget(()=>0.999999),discernmentTargets.at(-1));
+});
+
+test('origin lore is reachable and preserves the unnamed punchline',()=>{
+ const os=new Nounix();assert.equal(os.execute('origin').action,'origin');assert.equal(os.execute('lore').action,'origin');
+ const i=conversations['06'].findIndex(s=>s.tag==='The Origin Story');
+ assert.ok(i>=0);
+ const origin=getScenario('06',i);
+ assert.equal(origin.title,'The Instagram Incident');
+ assert.match(formatTranscript(origin,1),/assez mature pour faire un terminal calissement inutile/);
+ assert.equal(origin.branches.length,3);
 });
