@@ -1,6 +1,6 @@
-import {topics, defaultTopic, nouneArt} from "./model.js";
-import {conversations, getScenario, transcript, formatTranscript, scenarioCount} from "./conversations.js";
-import {Nounix, VERSION, commandList} from "./nounix.js";
+import {topics, defaultTopic, nouneArt} from "./model.js?v=3.0";
+import {conversations, getScenario, transcript, formatTranscript, scenarioCount} from "./conversations.js?v=3.0";
+import {Nounix, VERSION, commandList} from "./nounix.js?v=3.0";
 const $=id=>document.getElementById(id);
 const screen=$("screen"), input=$("command"), form=$("command-form"), hint=$("command-hint");
 const themeNames=["green","amber","violet"], os=new Nounix();

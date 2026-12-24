@@ -1,5 +1,5 @@
-import { topics } from "./model.js";
-import { conversations, formatTranscript, scenarioCount } from "./conversations.js";
+import { topics } from "./model.js?v=3.0";
+import { conversations, formatTranscript, scenarioCount } from "./conversations.js?v=3.0";
 export const VERSION="3.0";
 export const HOME="/home/raphanoune";
 export const CHANGELOG=[
