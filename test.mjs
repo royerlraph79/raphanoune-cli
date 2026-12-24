@@ -11,7 +11,7 @@ test('legacy menu IDs, default and shortcuts are preserved',()=>{
  assert.ok(nouneArt.split('\n').length>10);
 });
 test('each subtopic has a complete scenario with divergent continuations',()=>{
- assert.equal(scenarioCount,48);assert.equal(continuationCount,119);
+ assert.equal(scenarioCount,48);assert.equal(continuationCount,120);
  for(const t of topics){
   const set=conversations[t.id];assert.equal(set.length,t.tags.length);assert.equal(new Set(set.map(s=>s.title)).size,set.length);
   set.forEach((s,i)=>{
@@ -120,4 +120,21 @@ test('origin lore is reachable and preserves the unnamed punchline',()=>{
  assert.equal(origin.title,'The Instagram Incident');
  assert.match(formatTranscript(origin,1),/assez mature pour faire un terminal calissement inutile/);
  assert.equal(origin.branches.length,3);
+});
+
+test('developer incident-report and patch workflows retain the punchline',()=>{
+ const programming=getScenario('01',0);
+ const software=getScenario('01',3);
+ assert.equal(software.tag,'Software engineering');
+ assert.equal(software.branches.length,3);
+ const branch=software.branches.findIndex(b=>b[0]==='File an incident report');
+ assert.ok(branch>=0);
+ const report=formatTranscript(software,branch);
+ for(const detail of ["rapport d'incident",'étapes de reproduction','résultats attendus et observés','logs','analyse de la cause','correctif','tests','documentation technique','fuck you poli',"Anyway j'ai patch votre marde 🥰"]){
+  assert.ok(report.includes(detail),detail);
+ }
+ const roast=formatTranscript(programming,1);
+ assert.match(roast,/2022/);
+ assert.match(roast,/rapport d'incident/);
+ assert.match(roast,/Anyway j'ai patch votre marde/);
 });

@@ -10,7 +10,7 @@ export const conversations = {
    "Je reproduis le bug, je regarde les logs, je réduis le problème à quelques lignes et j'essaie de vérifier quelle hypothèse tient debout."
   ],[
    ["Show me an example","Genre tu pourrais me montrer un vrai exemple?","Imagine une notification qui disparaît alors que le message est encore non lu. Le bug pourrait être dans le calcul du compteur plutôt que dans la notification.","Ahhh, donc faut pas juste corriger ce qu'on voit!","Exact. Sinon tu mets un plaster sur le symptôme en laissant le problème vivre sa best life."],
-   ["Roast the code","Et si les développeurs le corrigent pas?","Je leur fournis un exemple reproductible, des logs, un correctif pis une explication.","Ça sonne comme beaucoup trop de travail 😂","Anyway j'ai patch votre marde 🥰"]
+   ["Roast the code","Et si les développeurs corrigent toujours pas le bug?","Ça fait depuis au moins 2022 que je leur rapporte des bugs. J'leur prépare un criss de rapport d'incident : versions, étapes de reproduction, comportement attendu, comportement observé, logs, preuves pis analyse de la cause.","Pis quand ils règlent toujours pas leur marde? 😭","J'finis par la patcher moi-même, pis j'leur retourne le correctif avec mes tests et une documentation technique leur expliquant pourquoi leur marde est d'la marde. Anyway j'ai patch votre marde 🥰"]
   ]),
   scenario("iOS & macOS","The invisible machinery",[
    "Sur ton iPhone, une app c'est pas juste ce que tu vois à l'écran.",
@@ -40,7 +40,8 @@ export const conversations = {
    "Exact. Les tests et la maintenance font partie du travail autant que le code lui-même."
   ],[
    ["What makes code good?","C'est quoi du bon code pour toi?","Du code dont le comportement est prévisible, qu'on peut comprendre, tester et modifier sans tout casser.","Même si c'est pas le plus court?","Surtout si la version courte est une calamité incompréhensible."],
-   ["Ship it","Pis quand les tests passent?","Je prépare un commit clair, je déploie, puis je vérifie que le résultat fonctionne réellement.","Tu fais ça pour tes niaiseries aussi?","T'es littéralement en train d'utiliser la preuve 🥰"]
+   ["Ship it","Pis quand les tests passent?","Je prépare un commit clair, je déploie, puis je vérifie que le résultat fonctionne réellement.","Tu fais ça pour tes niaiseries aussi?","T'es littéralement en train d'utiliser la preuve 🥰"],
+   ["File an incident report","Et quand c'est les développeurs des autres apps qui font de la marde?","J'leur rédige un criss de rapport d'incident : environnement, versions, étapes de reproduction, résultats attendus et observés, logs, extraits de code, analyse de la cause pis proposition de correctif. J'veux pas juste leur dire que ça marche pas, j'veux leur montrer exactement pourquoi ça marche pas.","FAQUE TON FUCK YOU VIENT AVEC UN PATCH FONCTIONNEL PIS UNE DOCUMENTATION TECHNIQUE? 😭","Ben oui. Quand ils règlent pas le bug, j'finis par patcher leur marde moi-même. J'leur livre le correctif, les tests pis une documentation technique leur expliquant pourquoi leur marde est d'la marde. En guise de fuck you poli : « Anyway j'ai patch votre marde 🥰 »"]
   ])
  ],
  "02":[

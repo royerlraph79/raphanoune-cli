@@ -1,11 +1,15 @@
-import { topics } from "./model.js?v=3.2";
-import { conversations, formatTranscript, scenarioCount, continuationCount } from "./conversations.js?v=3.2";
-export const VERSION="3.2";
+import { topics } from "./model.js?v=3.3";
+import { conversations, formatTranscript, scenarioCount, continuationCount } from "./conversations.js?v=3.3";
+export const VERSION="3.3";
 export const HOME="/home/raphanoune";
 export const CHANGELOG=[
- "RAPHANOUNE CLI v3.2 — The Origin Story",
- "• Added the fictional Instagram Incident conversation under Psychology.",
+ "RAPHANOUNE CLI v3.3 — Incident Report Edition",
+ "• Expanded Roast the code and added File an incident report under Software engineering.",
  "• "+scenarioCount+" templates, "+continuationCount+" continuations and 23 Raphanoune logic branches.",
+ "",
+ "v3.2 — The Origin Story",
+ "• Added the fictional Instagram Incident conversation under Psychology.",
+ "• 48 templates, 119 continuations and 23 Raphanoune logic branches.",
  "• New origin / lore command.",
  "",
  "v3.1 — Discernment Edition",
@@ -21,8 +25,8 @@ export const CHANGELOG=[
  "v2.6 — Original interactive topic menu, suggested replies, themes, and animated Unicode noune."
 ];
 const packages={
- "nounix-core":{version:"3.2.0",description:"The fictional Nounix operating system.",core:true},
- "conversation-engine":{version:"3.2.0",description:"Prewritten interactive conversation templates.",core:true},
+ "nounix-core":{version:"3.3.0",description:"The fictional Nounix operating system.",core:true},
+ "conversation-engine":{version:"3.3.0",description:"Prewritten interactive conversation templates.",core:true},
  "noune":{version:"6.9.0",description:"The official nounal protocol."},
  "neofetch":{version:"6.9.1",description:"An entirely fictional system information utility."},
  "maturity-patch":{version:"2.0.0",description:"Removes the perceived incompatibility between jokes and emotional maturity."},
@@ -38,7 +42,7 @@ const files={
  [HOME+"/README.txt"]:"Welcome to Nounix, the operating system nobody asked for.\nTry ls, cat README.txt, cd conversations, neofetch, brew search, or sudo -s.\nThis is a simulation running locally in your browser.",
  [HOME+"/manifesto.txt"]:"Being serious 24/7 is not a prerequisite for emotional maturity.\nThe ability to overengineer a joke is not a bug; it is a feature.\nRecommended conversational topic: 69.",
  [HOME+"/CHANGELOG.md"]:CHANGELOG.join("\n"),
- "/etc/nounix-release":"NAME=\"Nounix\"\nVERSION=\"3.2 (Discernment Edition)\"\nID=nounix\nPRETTY_NAME=\"Nounix 3.2 — entirely fictional\"",
+ "/etc/nounix-release":"NAME=\"Nounix\"\nVERSION=\"3.3 (Discernment Edition)\"\nID=nounix\nPRETTY_NAME=\"Nounix 3.3 — entirely fictional\"",
  "/etc/motd":"Welcome to the Ministry of Nounal Health.\nNo actual device configuration can be modified here.",
  "/var/log/boot.log":"[ OK ] Virtual filesystem mounted\n[ OK ] Conversation modules initialized\n[ OK ] Nounal protocols operational\n[ OK ] Completely unnecessary infrastructure online",
  "/var/log/incident.log":"[INFO] An Instagram message was received.\n[INFO] A terminal interface was requested.\n[INFO] Scope increased.\n[OK] Problem successfully overengineered.",
